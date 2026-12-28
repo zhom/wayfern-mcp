@@ -1,0 +1,16 @@
+{
+  "name": "wayfern",
+  "owner": {
+    "name": "Wayfern",
+    "email": "contact@wayfern.com",
+    "url": "https://wayfern.com"
+  },
+  "description": "The Wayfern plugin: live web search and web data for AI agents.",
+  "plugins": [
+    {
+      "name": "wayfern",
+      "source": "./claude",
+      "category": "development"
+    }
+  ]
+}

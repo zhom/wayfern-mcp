@@ -1,0 +1,27 @@
+{
+  "name": "wayfern",
+  "displayName": "Wayfern",
+  "version": "0.1.0",
+  "description": "Give your agent the live web. Search Google, Bing and DuckDuckGo, scrape, crawl and map sites, extract JSON and capture screenshots, on one credit balance.",
+  "author": {
+    "name": "Wayfern",
+    "email": "contact@wayfern.com",
+    "url": "https://wayfern.com"
+  },
+  "homepage": "https://wayfern.com/docs/mcp",
+  "repository": "https://github.com/zhom/wayfern-mcp",
+  "license": "MIT",
+  "keywords": [
+    "web scraping",
+    "web search",
+    "crawler",
+    "screenshots",
+    "data extraction",
+    "ai agents",
+    "mcp"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://wayfern.com/docs/mcp",
+  "privacyPolicyUrl": "https://wayfern.com/privacy",
+  "termsOfServiceUrl": "https://wayfern.com/tos"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.wayfern/wayfern",
+  "title": "Wayfern",
+  "description": "Search the web, scrape, crawl, map and extract pages as markdown or JSON, on one credit balance.",
+  "version": "2026.12.23",
+  "websiteUrl": "https://wayfern.com/docs/mcp",
+  "icons": [
+    {
+      "src": "https://wayfern.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.wayfern.com/mcp"
+    }
+  ]
+}

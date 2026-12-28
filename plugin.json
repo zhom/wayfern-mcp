@@ -1,0 +1,55 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wayfern",
+  "version": "0.1.0",
+  "description": "Give your agent the live web. Search Google, Bing and DuckDuckGo, scrape, crawl and map sites, extract JSON and capture screenshots, on one credit balance.",
+  "author": {
+    "name": "Wayfern",
+    "email": "contact@wayfern.com",
+    "url": "https://wayfern.com"
+  },
+  "homepage": "https://wayfern.com/docs/mcp",
+  "repository": "https://github.com/zhom/wayfern-mcp",
+  "license": "MIT",
+  "keywords": [
+    "web scraping",
+    "web search",
+    "crawler",
+    "screenshots",
+    "data extraction",
+    "ai agents",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Wayfern",
+        "shortDescription": "Live web data for AI agents",
+        "longDescription": "Wayfern gives AI agents the live web from a remote MCP server. Search Google, Bing and DuckDuckGo, read a page as markdown, extract JSON, map and crawl a site, and capture screenshots. Pages load in hosted anti-detect Chromium. Sign in with OAuth. Every tool states its price in credits, and at zero credits work stops. Paid only, no free plan: from USD 19 a month.",
+        "developerName": "Wayfern",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://wayfern.com",
+        "privacyPolicyURL": "https://wayfern.com/privacy",
+        "termsOfServiceURL": "https://wayfern.com/tos",
+        "defaultPrompt": [
+          "Read https://example.com with Wayfern and summarize it.",
+          "Search Google and Bing with Wayfern for the MCP authorization spec.",
+          "List the URLs of a docs site with Wayfern and tell me what each section covers."
+        ],
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    },
+    "com.nousresearch.hermes": {
+      "servers": {
+        "wayfern": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}
