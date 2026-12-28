@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wayfern",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Give your agent the live web. Search Google, Bing and DuckDuckGo, scrape, crawl and map sites, extract JSON and capture screenshots, on one credit balance.",
   "author": {
     "name": "Wayfern",

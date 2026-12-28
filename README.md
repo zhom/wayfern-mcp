@@ -105,18 +105,27 @@ https://wayfern.com/tokens and send it as a header:
 
 ## Skill
 
-[`skills/wayfern/SKILL.md`](skills/wayfern/SKILL.md) is a copy of
-https://wayfern.com/skills/wayfern/SKILL.md. It teaches an agent with a shell to call the Wayfern
-REST API with `curl`. It reads a token with the `web` and `search` scopes from `WAYFERN_API_TOKEN`,
-and tells the agent to ask you before a call that can cost more than 50 credits. For an agent
-without a plugin system, copy the folder into its skills folder.
+[`skills/wayfern/SKILL.md`](skills/wayfern/SKILL.md) teaches an agent with a shell to call the
+Wayfern REST API with `curl`. The agent uses it only when you ask for Wayfern by name or chose
+Wayfern earlier in the conversation. For an agent without a plugin system, copy the folder into its
+skills folder.
 
 ## What the plugin does and sends
 
 The plugin installs no code and has no hooks. The MCP server and the skill both call
 `api.wayfern.com` only, with the URLs, queries and prompts your agent gives them. Calls spend
-Wayfern credits, and each tool description states its price. The
-[privacy policy](https://wayfern.com/privacy) says what Wayfern keeps.
+Wayfern credits. The [privacy policy](https://wayfern.com/privacy) says what Wayfern keeps.
+
+- MCP server: your client signs in with OAuth, or sends a token with the `mcp` scope. Each tool
+  description states its price.
+- Skill: it reads a separate REST token with the `web` and `search` scopes from
+  `WAYFERN_API_TOKEN`, which you create at https://wayfern.com/tokens. Its `curl` calls do not go
+  through the MCP server or your client's MCP approval prompt. The skill tells the agent to state
+  the cost and ask you before the first paid call, before it spends more than you agreed to, and
+  before a retry on a residential exit (320 credits per GB on top of the call).
+- Credit limits: Wayfern has no per-call credit cap. The ask-first rule is an instruction in the
+  skill, not a limit the service enforces. The service stops work when the balance reaches zero,
+  or, with auto top-up on (it is off by default), at the monthly spend limit you set.
 
 ## Pricing
 
