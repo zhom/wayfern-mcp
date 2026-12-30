@@ -22,21 +22,24 @@ Wayfern loads each page in an anti-detect Chromium and returns markdown, JSON or
 
 | You need | Call | Credits |
 | --- | --- | --- |
-| One page as markdown | `POST /api/v1/scrape` | 1 per page |
+| One page as markdown | `POST /api/v1/scrape` | 0.1 per page |
 | Search results | `POST /api/search/v1` | 2 per provider page |
+| A PDF, Word or Excel file | `POST /api/v1/scrape` with its URL, or `POST /api/v1/parse` for a local file | 1 per started 10 pages, plus 0.1 for the scrape |
+| A list of known pages | `POST /api/v1/batch/scrape`, then `GET /api/v1/batch/scrape/<id>` | 0.1 per page |
+| An answer to an open question | `POST /api/v1/agent`, then `GET /api/v1/agent/<id>` | up to `maxCredits` (default 100) |
 | Fields from pages as JSON | `POST /api/v1/extract` | 1 per uncached page |
 | The URLs of a site | `POST /api/v1/map` | 2 per 10 URLs |
-| Many pages of a site | `POST /api/v1/crawl`, then `GET /api/v1/crawl/<id>` | 1 per page |
+| Many pages of a site | `POST /api/v1/crawl`, then `GET /api/v1/crawl/<id>` | 0.1 per page |
 | An image of a page | `POST /api/v1/screenshot` | 5 per capture |
 | Brand colours, logos, fonts | `POST /api/v1/brand`, `/api/v1/styleguide`, `/api/v1/fonts` | 10, 10, 5 |
 
-A scrape with a `screenshot`, `pdf` or `json` format costs 4 more credits; a `summary` format costs 2 more.
+A scrape with a `screenshot`, `pdf` or `json` format costs 4 more credits; a `summary`, `question` or `highlights` format costs 2 more, and `branding` 9 more.
 
 ## Ask before you spend
 
 - Before the first paid call, tell the user what it costs in credits (see the table) and ask. Make no paid call until the user agrees.
 - The user's answer covers the calls you named, up to the cost you named. Ask again before you go past it.
-- Wayfern has no per-call credit cap. A call stops only at its own `limit` or when the balance runs out, so set `limit` on search, map and crawl.
+- Set `maxCredits` on a crawl, a batch and a research run, and `limit` on search, map and crawl. Other calls stop only when they are done or when the balance runs out.
 - Send `"proxy": "datacenter"` in each scrape, extract, map, screenshot, brand, styleguide and fonts call, and in `scrapeOptions` of a crawl. The default, `auto`, retries a blocked page on a residential exit without asking, and residential traffic costs 320 credits per GB on top of the call.
 
 ## Read a page
@@ -48,7 +51,7 @@ curl -sS https://api.wayfern.com/api/v1/scrape \
   -d '{"url": "https://example.com/pricing", "formats": ["markdown"], "proxy": "datacenter"}'
 ```
 
-The answer is `{"success": true, "data": {"markdown": "...", "metadata": {...}}, "credits": 1}`.
+The answer is `{"success": true, "data": {"markdown": "...", "metadata": {...}}, "credits": 0.1}`.
 
 ## Search
 
@@ -110,4 +113,8 @@ The crawl answers at once with a job id in `data.id`. Poll `GET /api/v1/crawl/<i
 - On `402`, the balance or the monthly spend limit of auto top-up is used up. Stop and tell the user.
 - Failed Web Data calls cost nothing.
 
-Full reference: https://wayfern.com/docs/api. Guides: https://wayfern.com/docs/guides.
+## Without curl
+
+With Node.js 20 or newer, `npx -y wayfern-sdk instructions` prints the same work as commands, with the cost of each. They read the same `WAYFERN_API_TOKEN`. The rule to ask before you spend holds for them too.
+
+Full reference: https://wayfern.com/docs/api.md. Guides: https://wayfern.com/docs/guides.md.

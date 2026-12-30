@@ -123,13 +123,23 @@ Wayfern credits. The [privacy policy](https://wayfern.com/privacy) says what Way
   through the MCP server or your client's MCP approval prompt. The skill tells the agent to state
   the cost and ask you before the first paid call, before it spends more than you agreed to, and
   before a retry on a residential exit (320 credits per GB on top of the call).
-- Credit limits: Wayfern has no per-call credit cap. The ask-first rule is an instruction in the
-  skill, not a limit the service enforces. The service stops work when the balance reaches zero,
-  or, with auto top-up on (it is off by default), at the monthly spend limit you set.
+- Credit limits: a crawl, a batch and a research run take `maxCredits`. The ask-first rule is an
+  instruction in the skill, not a limit the service enforces. The service stops work when the
+  balance reaches zero, or, with auto top-up on (it is off by default), at the monthly spend limit
+  you set.
 
-## Pricing
+## Command line
 
-Paid, with no free plan. Plans start at USD 19 a month: https://wayfern.com/pricing
+With Node.js 20 or newer, `npx -y wayfern-sdk instructions` prints what a coding agent must know:
+the commands, their cost and the steps that only a person can do. `npx -y wayfern-sdk init` installs
+the skill for the agents on your machine.
+
+## Key facts
+
+- What it is: Wayfern is a hosted API for developers and AI agents. It has anti-detect Chromium that you drive over CDP, a Web Data API (scrape, crawl, map, extract, screenshot), a Search API for Google, Bing and DuckDuckGo, captcha solving, and an MCP server with 44 tools.
+- Pricing: Paid only, with no free plan and no trial. Developer is $19 a month for 1,520 credits, Business $99 and Scale $499. Credit packs start at $12.50 for 1,000 credits and need no subscription. At zero credits, work stops.
+- How to start: Sign in at https://wayfern.com/auth/login with an email and a 6-digit code, then buy a plan or a pack. Create an API token at https://wayfern.com/tokens and send it as a Bearer token to https://api.wayfern.com. An MCP client needs only the URL https://api.wayfern.com/mcp and a sign-in.
+- What is different: Browser time, pages, searches and captchas draw on one credit balance. Each rate is published, each response states the credits it charged, and failed Web Data calls are free.
 
 ## Links
 

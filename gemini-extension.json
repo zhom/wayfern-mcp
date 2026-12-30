@@ -1,6 +1,6 @@
 {
   "name": "wayfern",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Give your agent the live web. Search Google, Bing and DuckDuckGo, scrape, crawl and map sites, extract JSON and capture screenshots, on one credit balance.",
   "mcpServers": {
     "wayfern": {
