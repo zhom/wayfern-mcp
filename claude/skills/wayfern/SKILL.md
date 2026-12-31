@@ -28,12 +28,12 @@ Wayfern loads each page in an anti-detect Chromium and returns markdown, JSON or
 | A list of known pages | `POST /api/v1/batch/scrape`, then `GET /api/v1/batch/scrape/<id>` | 0.1 per page |
 | An answer to an open question | `POST /api/v1/agent`, then `GET /api/v1/agent/<id>` | up to `maxCredits` (default 100) |
 | Fields from pages as JSON | `POST /api/v1/extract` | 1 per uncached page |
-| The URLs of a site | `POST /api/v1/map` | 2 per 10 URLs |
+| The URLs of a site | `POST /api/v1/map` | 1 per call |
 | Many pages of a site | `POST /api/v1/crawl`, then `GET /api/v1/crawl/<id>` | 0.1 per page |
 | An image of a page | `POST /api/v1/screenshot` | 5 per capture |
 | Brand colours, logos, fonts | `POST /api/v1/brand`, `/api/v1/styleguide`, `/api/v1/fonts` | 10, 10, 5 |
 
-A scrape with a `screenshot`, `pdf` or `json` format costs 4 more credits; a `summary`, `question` or `highlights` format costs 2 more, and `branding` 9 more.
+A scrape with a `screenshot`, `pdf` or `json` format costs 1 more credit. A `summary` costs 1 more, `question` and `highlights` together 1 more, and `branding` 9 more.
 
 ## Ask before you spend
 
